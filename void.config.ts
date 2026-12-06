@@ -13,6 +13,13 @@ export default defineConfig({
             { pattern: new URL(site.url).hostname, custom_domain: true },
             { pattern: `www.${new URL(site.url).hostname}`, custom_domain: true },
         ],
+        observability: {
+            logs: {
+                enabled: true,
+                invocation_logs: true,
+                persist: true,
+            },
+        },
         previews: {},
     },
     worker: { compatibility_date: '2026-10-18', compatibility_flags: ['nodejs_compat'] },
