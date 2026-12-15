@@ -4,7 +4,11 @@ import { describe, expect, it } from 'vitest'
 import { collections, contentDate, creators, escapeXml, getContent, getCreator, news, renderContent, videos, works } from '@/content'
 
 const root = new URL('..', import.meta.url).pathname
-const pages = [...videos, ...news, ...works]
+const pages = [
+    ...videos,
+    ...news,
+    ...works,
+]
 
 describe('content index', () => {
     it('bundles every source file', async () => {

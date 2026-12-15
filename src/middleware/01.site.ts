@@ -37,6 +37,8 @@ export default defineMiddleware(async (c, next) => {
         }
         const headers = new Headers(response.headers)
         headers.set('X-Robots-Tag', 'noindex, follow')
-        c.res = new Response(c.req.method === 'HEAD' ? null : response.body, { status: 404, headers })
+        c.res = new Response(c.req.method === 'HEAD'
+            ? null
+            : response.body, { status: 404, headers })
     }
 })

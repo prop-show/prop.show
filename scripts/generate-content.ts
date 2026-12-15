@@ -57,7 +57,11 @@ function identity(source: string) {
     const stem = source.replace(/\.(md|ya?ml)$/, '')
     // Nuxt removes dotted ordering prefixes, but keeps e.g. 04-react-... intact.
     const path = `/${stem.split('/').map(part => part.replace(/^\d+\./, '').replace(/^index$/, '').toLowerCase()).filter(Boolean).join('/')}`
-    return { stem, path, slug: path.split('/').at(-1)! }
+    return {
+        stem,
+        path,
+        slug: path.split('/').at(-1)!,
+    }
 }
 
 async function document(source: string, raw: string) {
@@ -100,15 +104,29 @@ export async function generateContent(root = fileURLToPath(new URL('../', import
             if (Object.hasOwn(bodies, entry.path))
                 throw new Error(`duplicate content path ${entry.path}`)
             bodies[entry.path] = html
-            if (entry.stem.startsWith('videos/'))
-                videoEntries.push({ ...entry, ...videoSchema.parse(data) })
-            else if (entry.stem.startsWith('news/'))
-                newsEntries.push({ ...entry, ...newsSchema.parse(data) })
-            else
-                workEntries.push({ ...entry, ...workSchema.parse(data) })
+            if (entry.stem.startsWith('videos/')) {
+                videoEntries.push({
+                    ...entry,
+                    ...videoSchema.parse(data),
+                })
+            }
+            else if (entry.stem.startsWith('news/')) {
+                newsEntries.push({
+                    ...entry,
+                    ...newsSchema.parse(data),
+                })
+            }
+            else {
+                workEntries.push({
+                    ...entry,
+                    ...workSchema.parse(data),
+                })
+            }
         }
         catch (error) {
-            throw new Error(`${source}: invalid content: ${error instanceof Error ? error.message : String(error)}`, { cause: error })
+            throw new Error(`${source}: invalid content: ${error instanceof Error
+                ? error.message
+                : String(error)}`, { cause: error })
         }
     }
 
@@ -122,9 +140,17 @@ export async function generateContent(root = fileURLToPath(new URL('../', import
             return { stem, slug, ...data }
         }
         catch (error) {
-            throw new Error(`${source}: invalid creator: ${error instanceof Error ? error.message : String(error)}`, { cause: error })
+            throw new Error(`${source}: invalid creator: ${error instanceof Error
+                ? error.message
+                : String(error)}`, { cause: error })
         }
     }).sort((a, b) => a.order - b.order)
 
-    return { videos, news, works, creators, bodies }
+    return {
+        videos,
+        news,
+        works,
+        creators,
+        bodies,
+    }
 }

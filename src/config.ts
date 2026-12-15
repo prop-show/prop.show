@@ -20,6 +20,11 @@ export const accounts = {
 }
 
 export const themeStorageKey = 'vueuse-color-scheme'
-export const ogImage = { width: 1200, height: 630, format: 'png', directory: '/og' } as const
+export const ogImage = {
+    width: 1200,
+    height: 630,
+    format: 'png',
+    directory: '/og',
+} as const
 export const xmlCacheControl = 'public, max-age=0, s-maxage=3600'
 export const devPort = 4399

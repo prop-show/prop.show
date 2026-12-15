@@ -11,7 +11,9 @@ const props = withDefaults(defineProps<{
     size: 'sm',
 })
 
-const visible = computed(() => props.limit ? (props.tags || []).slice(0, props.limit) : props.tags)
+const visible = computed(() => props.limit
+    ? (props.tags || []).slice(0, props.limit)
+    : props.tags)
 </script>
 
 <template>

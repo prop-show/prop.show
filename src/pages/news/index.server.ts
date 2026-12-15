@@ -23,7 +23,9 @@ const VALID_KINDS = new Set(['周报', '快讯'])
 
 export const loader = defineHandler((c): Props => {
     const rawKind = c.req.query('kind') || ''
-    const activeKind = VALID_KINDS.has(rawKind) ? rawKind : ''
+    const activeKind = VALID_KINDS.has(rawKind)
+        ? rawKind
+        : ''
     const filtered = activeKind === '周报'
         ? news.filter(item => item.kind === '周报')
         : activeKind === '快讯'
@@ -31,13 +33,21 @@ export const loader = defineHandler((c): Props => {
             : news
 
     const rawPage = c.req.query('page') || '1'
-    const requested = /^\d+$/.test(rawPage) && Number.isSafeInteger(Number(rawPage)) ? Number(rawPage) : 1
+    const requested = /^\d+$/.test(rawPage) && Number.isSafeInteger(Number(rawPage))
+        ? Number(rawPage)
+        : 1
     const page = Math.min(Math.max(1, requested), Math.max(1, Math.ceil(filtered.length / pageSize)))
     const pageOffset = (page - 1) * pageSize
     const weeklyCount = news.filter(item => item.kind === '周报').length
 
     return {
-        newsPage: { news: filtered.slice(pageOffset, pageOffset + pageSize), total: filtered.length, latest: filtered[0] ?? null, requested, page },
+        newsPage: {
+            news: filtered.slice(pageOffset, pageOffset + pageSize),
+            total: filtered.length,
+            latest: filtered[0] ?? null,
+            requested,
+            page,
+        },
         pending: false,
         currentPage: page,
         pageOffset,
@@ -46,7 +56,9 @@ export const loader = defineHandler((c): Props => {
         weeklyCount,
         dispatchCount: news.length - weeklyCount,
         activeKind,
-        filterQuery: activeKind ? { kind: activeKind } : {},
+        filterQuery: activeKind
+            ? { kind: activeKind }
+            : {},
     }
 })
 
@@ -54,11 +66,19 @@ export const head = defineHead<Props>((_c, props) => {
     const query = new URLSearchParams(props.filterQuery)
     if (props.currentPage > 1)
         query.set('page', String(props.currentPage))
-    const kindPrefix = props.activeKind === '周报' ? 'JS 周报' : props.activeKind === '快讯' ? '技术快讯' : '速报'
+    const kindPrefix = props.activeKind === '周报'
+        ? 'JS 周报'
+        : props.activeKind === '快讯'
+            ? '技术快讯'
+            : '速报'
     return seoHead({
-        title: props.currentPage > 1 ? `${kindPrefix} · 第 ${props.currentPage} 页` : kindPrefix,
+        title: props.currentPage > 1
+            ? `${kindPrefix} · 第 ${props.currentPage} 页`
+            : kindPrefix,
         description: '第一时间获得前端库和工具的最新动态和更新消息。',
         noindex: !!props.activeKind && props.newsPage.total === 0,
-        canonical: `${site.url}/news${query.size ? `?${query}` : ''}`,
+        canonical: `${site.url}/news${query.size
+            ? `?${query}`
+            : ''}`,
     })
 })

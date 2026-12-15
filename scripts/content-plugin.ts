@@ -43,7 +43,10 @@ export function contentPlugin(): Plugin {
                     }
                 }).catch((error: Error) => {
                     server.config.logger.error(error.stack ?? error.message)
-                    server.ws.send({ type: 'error', err: { message: error.message, stack: error.stack ?? '' } })
+                    server.ws.send({
+                        type: 'error',
+                        err: { message: error.message, stack: error.stack ?? '' },
+                    })
                 })
             }
             server.watcher.on('all', onChange)

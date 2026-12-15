@@ -5,19 +5,28 @@ const modules = [
     {
         number: '01',
         title: '构建现场',
-        to: { path: '/videos', query: { category: '构建现场' } },
+        to: {
+            path: '/videos',
+            query: { category: '构建现场' },
+        },
         subtitle: '拆解真实项目里的架构取舍与开发难题',
     },
     {
         number: '02',
         title: '工具雷达',
-        to: { path: '/videos', query: { category: '工具雷达' } },
+        to: {
+            path: '/videos',
+            query: { category: '工具雷达' },
+        },
         subtitle: '发现趁手的开源工具、插件与工作流',
     },
     {
         number: '03',
         title: '编程技巧',
-        to: { path: '/videos', query: { category: '编程技巧' } },
+        to: {
+            path: '/videos',
+            query: { category: '编程技巧' },
+        },
         subtitle: '解决日常编码里反复遇到的具体问题',
     },
 ]

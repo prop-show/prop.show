@@ -22,7 +22,10 @@ export default defineConfig({
         },
         previews: {},
     },
-    worker: { compatibility_date: '2026-10-18', compatibility_flags: ['nodejs_compat'] },
+    worker: {
+        compatibility_date: '2026-10-18',
+        compatibility_flags: ['nodejs_compat'],
+    },
     routing: {
         // 内容全部在构建期打包，部署会清空 ISR 缓存；这里只是给不常发版时兜个底。
         revalidate: { '/api/*': 0, '/og/*': 86400, '*': 604800 },
@@ -42,10 +45,27 @@ export default defineConfig({
             { name: 'robots', content: 'index, follow, max-image-preview:large' },
         ],
         link: [
-            { rel: 'icon', type: 'image/svg+xml', href: '/prop-dark.svg', media: '(prefers-color-scheme: dark)' },
-            { rel: 'icon', type: 'image/svg+xml', href: '/prop-light.svg', media: '(prefers-color-scheme: light)' },
-            { rel: 'alternate', type: 'application/rss+xml', href: '/rss.xml', title: `${site.name} RSS` },
+            {
+                rel: 'icon',
+                type: 'image/svg+xml',
+                href: '/prop-dark.svg',
+                media: '(prefers-color-scheme: dark)',
+            },
+            {
+                rel: 'icon',
+                type: 'image/svg+xml',
+                href: '/prop-light.svg',
+                media: '(prefers-color-scheme: light)',
+            },
+            {
+                rel: 'alternate',
+                type: 'application/rss+xml',
+                href: '/rss.xml',
+                title: `${site.name} RSS`,
+            },
         ],
-        script: [{ innerHTML: themeScript }],
+        script: [
+            { innerHTML: themeScript },
+        ],
     },
 })

@@ -26,7 +26,9 @@ export function videoLabel(video: NumberedVideo) {
 export function videoNumberLabel(video: NumberedVideo) {
     const episode = String(videoEpisode(video)).padStart(2, '0')
 
-    return video.series ? `EP.${episode}` : `第${episode}期`
+    return video.series
+        ? `EP.${episode}`
+        : `第${episode}期`
 }
 
 /** 分类色点，只用于小面积语义标识。 */

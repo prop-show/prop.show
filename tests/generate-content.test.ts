@@ -62,7 +62,12 @@ describe('content generation', () => {
         await writeFile(join(root, 'content/creators/example.yml'), 'name: Example\navatar: /avatar.png\nhref: /about\nrole: Author\n')
         await writeFile(join(root, 'content/news/example.md'), '---\ntitle: Example\ndate: 2026-10-20\nkind: 周报\n---\nHello.')
         const content = await generateContent(root)
-        expect(content.videos[0]).toMatchObject({ order: 0, tags: [], platforms: {}, description: 'Hello world.' })
+        expect(content.videos[0]).toMatchObject({
+            order: 0,
+            tags: [],
+            platforms: {},
+            description: 'Hello world.',
+        })
         expect(content.news[0]).toMatchObject({ kind: '周报' })
         expect(content.works[0]).toMatchObject({ order: 0, tags: [], description: 'Work' })
         expect(content.creators[0]).toMatchObject({ slug: 'example', order: 0 })

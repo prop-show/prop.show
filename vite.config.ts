@@ -12,14 +12,27 @@ import { devPort } from './src/config.ts'
 export default defineConfig({
     server: { port: devPort },
     preview: { port: devPort },
-    resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+    resolve: {
+        alias: {
+            '@': fileURLToPath(new URL('./src', import.meta.url)),
+        },
+    },
     plugins: [
         contentPlugin(),
         voidPlugin(),
         voidVue(),
         tailwindcss(),
         Icons({ compiler: 'vue3' }),
-        AutoImport({ imports: ['vue'], dirs: ['./src/utils'], dts: 'src/auto-imports.d.ts' }),
-        Components({ dirs: ['src/components'], directoryAsNamespace: true, collapseSamePrefixes: true, dts: 'src/components.d.ts' }),
+        AutoImport({
+            imports: ['vue'],
+            dirs: ['./src/utils'],
+            dts: 'src/auto-imports.d.ts',
+        }),
+        Components({
+            dirs: ['src/components'],
+            directoryAsNamespace: true,
+            collapseSamePrefixes: true,
+            dts: 'src/components.d.ts',
+        }),
     ],
 })

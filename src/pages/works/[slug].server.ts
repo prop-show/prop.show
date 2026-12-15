@@ -25,7 +25,10 @@ export const loader = defineHandler((c): Props => {
     const others = works.filter(item => item.path !== work.path)
     const sameAuthor = others.filter(item => item.author === work.author)
     const fallback = others.filter(item => item.author !== work.author)
-    const relatedWorks = [...sameAuthor, ...fallback].slice(0, 2)
+    const relatedWorks = [
+        ...sameAuthor,
+        ...fallback,
+    ].slice(0, 2)
 
     return {
         work,

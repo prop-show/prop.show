@@ -5,7 +5,11 @@ import { siteConfig } from '@/site-config'
 const { socials, navigationLinks, friendLinks } = siteConfig
 const browseLinks = [
     ...navigationLinks.filter(link => link.to !== '/'),
-    ...navigationLinks.some(link => link.to === '/works') ? [] : [{ label: '团队作品', to: '/works' }],
+    ...navigationLinks.some(link => link.to === '/works')
+        ? []
+        : [
+                { label: '团队作品', to: '/works' },
+            ],
 ]
 const currentYear = new Date().getFullYear()
 </script>

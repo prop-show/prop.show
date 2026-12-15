@@ -11,7 +11,72 @@ const OUTPUT_DIR = '.video-list'
 const MAX_VIDEOS = 10
 const MAX_CONTINUATION = 10
 
-const MIXIN_KEY_ENC_TAB = [46, 47, 18, 2, 53, 8, 23, 32, 15, 50, 10, 31, 58, 3, 45, 35, 27, 43, 5, 49, 33, 9, 42, 19, 29, 28, 14, 39, 12, 38, 41, 13, 37, 48, 7, 16, 24, 55, 40, 61, 26, 17, 0, 1, 60, 51, 30, 4, 22, 25, 54, 21, 56, 59, 6, 63, 57, 62, 11, 36, 20, 34, 44, 52]
+const MIXIN_KEY_ENC_TAB = [
+    46,
+    47,
+    18,
+    2,
+    53,
+    8,
+    23,
+    32,
+    15,
+    50,
+    10,
+    31,
+    58,
+    3,
+    45,
+    35,
+    27,
+    43,
+    5,
+    49,
+    33,
+    9,
+    42,
+    19,
+    29,
+    28,
+    14,
+    39,
+    12,
+    38,
+    41,
+    13,
+    37,
+    48,
+    7,
+    16,
+    24,
+    55,
+    40,
+    61,
+    26,
+    17,
+    0,
+    1,
+    60,
+    51,
+    30,
+    4,
+    22,
+    25,
+    54,
+    21,
+    56,
+    59,
+    6,
+    63,
+    57,
+    62,
+    11,
+    36,
+    20,
+    34,
+    44,
+    52,
+]
 
 interface RawVideo {
     videoId?: string
@@ -27,7 +92,9 @@ interface SourceVideo extends RawVideo {
 
 const dispatcher = (() => {
     const proxy = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy
-    return proxy ? new ProxyAgent(proxy) : undefined
+    return proxy
+        ? new ProxyAgent(proxy)
+        : undefined
 })()
 
 const cookies = new Map<string, string>()
@@ -42,7 +109,9 @@ function collectCookies(res: Response): void {
 }
 
 function cookieHeader(): string {
-    return [...cookies.entries()].map(([key, value]) => `${key}=${value}`).join('; ')
+    return [
+        ...cookies.entries(),
+    ].map(([key, value]) => `${key}=${value}`).join('; ')
 }
 
 async function sleep(ms: number): Promise<void> {
@@ -68,7 +137,11 @@ async function httpGet(url: string, headers: Record<string, string> = {}): Promi
     const res = await fetch(url, {
         headers: {
             'User-Agent': USER_AGENT,
-            ...(cookieHeader() ? { Cookie: cookieHeader() } : {}),
+            ...(cookieHeader()
+                ? {
+                        Cookie: cookieHeader(),
+                    }
+                : {}),
             ...headers,
         },
         dispatcher,
@@ -86,7 +159,11 @@ async function httpPostJson(url: string, body: Record<string, unknown>): Promise
         headers: {
             'Content-Type': 'application/json',
             'User-Agent': USER_AGENT,
-            ...(cookieHeader() ? { Cookie: cookieHeader() } : {}),
+            ...(cookieHeader()
+                ? {
+                        Cookie: cookieHeader(),
+                    }
+                : {}),
         },
         body: JSON.stringify(body),
         dispatcher,
@@ -105,15 +182,21 @@ function asObject(value: unknown): Record<string, unknown> {
 }
 
 function asArray(value: unknown): unknown[] {
-    return Array.isArray(value) ? value : []
+    return Array.isArray(value)
+        ? value
+        : []
 }
 
 function asString(value: unknown): string {
-    return typeof value === 'string' ? value : ''
+    return typeof value === 'string'
+        ? value
+        : ''
 }
 
 function asNumber(value: unknown): number {
-    return typeof value === 'number' ? value : Number(asString(value)) || 0
+    return typeof value === 'number'
+        ? value
+        : Number(asString(value)) || 0
 }
 
 function videoFromRenderer(content: unknown): RawVideo | undefined {
@@ -264,7 +347,9 @@ function unescapeXml(value: string): string {
 
 async function fetchYouTubeRss(channelId: string): Promise<RawVideo[]> {
     const xml = await httpGet(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`)
-    const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)]
+    const entries = [
+        ...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g),
+    ]
     return entries.map((match) => {
         const entry = match[1]
         const videoId = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1] ?? ''
@@ -308,7 +393,9 @@ async function fetchYouTubeVideos(handle: string): Promise<RawVideo[]> {
             let round = 0
             while (continuation && round < MAX_CONTINUATION && videos.length < MAX_VIDEOS) {
                 const response = await httpPostJson(`https://www.youtube.com/youtubei/v1/browse?key=${apiKey}`, {
-                    context: { client: { clientName: 'WEB', clientVersion } },
+                    context: {
+                        client: { clientName: 'WEB', clientVersion },
+                    },
                     continuation,
                 })
                 const next = extractFromContinuation(response)
@@ -319,7 +406,9 @@ async function fetchYouTubeVideos(handle: string): Promise<RawVideo[]> {
         }
     }
     else if (rssByVideoId.size > 0) {
-        videos = [...rssByVideoId.values()]
+        videos = [
+            ...rssByVideoId.values(),
+        ]
     }
     else {
         throw new Error('cannot parse youtube page (ytInitialData missing)')
@@ -349,7 +438,10 @@ async function fetchWbiKeys(): Promise<{ imgKey: string, subKey: string }> {
 
 function signWbi(params: Record<string, string>, imgKey: string, subKey: string): string {
     const mixinKey = MIXIN_KEY_ENC_TAB.map(index => (imgKey + subKey)[index]).join('').slice(0, 32)
-    const query = Object.entries({ ...params, wts: String(Math.floor(Date.now() / 1000)) })
+    const query = Object.entries({
+        ...params,
+        wts: String(Math.floor(Date.now() / 1000)),
+    })
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
         .join('&')
@@ -358,7 +450,12 @@ function signWbi(params: Record<string, string>, imgKey: string, subKey: string)
 }
 
 async function fetchBilibiliPage(mid: string, page: number, imgKey: string, subKey: string): Promise<Record<string, unknown>> {
-    const query = signWbi({ mid, pn: String(page), ps: '10', order: 'pubdate' }, imgKey, subKey)
+    const query = signWbi({
+        mid,
+        pn: String(page),
+        ps: '10',
+        order: 'pubdate',
+    }, imgKey, subKey)
     const body = JSON.parse(await httpGet(`https://api.bilibili.com/x/space/wbi/arc/search?${query}`, {
         Referer: `https://space.bilibili.com/${mid}`,
     })) as Record<string, unknown>
@@ -379,14 +476,18 @@ async function fetchBilibiliVideos(mid: string): Promise<RawVideo[]> {
             videoId: bvid,
             title: asString(video.title),
             url: `https://www.bilibili.com/video/${bvid}`,
-            publishedAt: asNumber(video.created) ? new Date(asNumber(video.created) * 1000).toISOString().slice(0, 10) : '',
+            publishedAt: asNumber(video.created)
+                ? new Date(asNumber(video.created) * 1000).toISOString().slice(0, 10)
+                : '',
             description: asString(video.description),
         }
     })
 }
 
 function toMarkdown(video: SourceVideo, order: number): string {
-    const key = video.source === 'bilibili' ? 'bilibili' : 'youtube'
+    const key = video.source === 'bilibili'
+        ? 'bilibili'
+        : 'youtube'
     return [
         '---',
         `title: ${JSON.stringify(video.title)}`,

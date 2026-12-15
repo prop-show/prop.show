@@ -23,7 +23,9 @@ describe('seoHead', () => {
     it('preserves page metadata and shares the final title and canonical across social and structured data', () => {
         const descriptor = seoHead(input)
         expect(descriptor.title).toBe(input.title)
-        expect(descriptor.link).toEqual([{ rel: 'canonical', href: input.canonical }])
+        expect(descriptor.link).toEqual([
+            { rel: 'canonical', href: input.canonical },
+        ])
         expect(descriptor.meta).toEqual(expect.arrayContaining([
             { name: 'description', content: input.description },
             { property: 'og:type', content: 'website' },
@@ -41,7 +43,13 @@ describe('seoHead', () => {
             { name: 'twitter:description', content: input.description },
         ]))
         expect(graph(descriptor)).toEqual([
-            { '@type': 'WebSite', '@id': 'https://prop.show/#website', 'url': 'https://prop.show/', 'name': 'prop.show', 'inLanguage': 'zh-CN' },
+            {
+                '@type': 'WebSite',
+                '@id': 'https://prop.show/#website',
+                'url': 'https://prop.show/',
+                'name': 'prop.show',
+                'inLanguage': 'zh-CN',
+            },
             {
                 '@type': 'WebPage',
                 '@id': `${input.canonical}#webpage`,
@@ -68,12 +76,19 @@ describe('seoHead', () => {
     })
 
     it('inherits default robots and replaces them when noindex is requested', () => {
-        const config = { titleTemplate: '%s | prop.show', meta: [{ name: 'robots', content: 'index, follow, max-image-preview:large' }] }
+        const config = {
+            titleTemplate: '%s | prop.show',
+            meta: [
+                { name: 'robots', content: 'index, follow, max-image-preview:large' },
+            ],
+        }
         const normal = resolveHead(config, undefined, seoHead(input))!
         expect(normal.title).toBe(`${input.title} | prop.show`)
         expect(normal.meta!.filter(meta => meta.name === 'robots')).toEqual(config.meta)
         const empty = resolveHead(config, undefined, seoHead({ ...input, noindex: true }))!
-        expect(empty.meta!.filter(meta => meta.name === 'robots')).toEqual([{ name: 'robots', content: 'noindex, follow' }])
+        expect(empty.meta!.filter(meta => meta.name === 'robots')).toEqual([
+            { name: 'robots', content: 'noindex, follow' },
+        ])
     })
 })
 
@@ -85,7 +100,9 @@ describe('video archive SEO', () => {
         const response = await app.request('/videos?tag=seo-missing-tag&ignored=value&page=99')
         const descriptor = await response.json()
         expect(descriptor.meta).toContainEqual({ name: 'robots', content: 'noindex, follow' })
-        expect(descriptor.link).toEqual([{ rel: 'canonical', href: 'https://prop.show/videos?tag=seo-missing-tag' }])
+        expect(descriptor.link).toEqual([
+            { rel: 'canonical', href: 'https://prop.show/videos?tag=seo-missing-tag' },
+        ])
         expect(descriptor.title).toBe('视频')
     })
 
@@ -121,6 +138,9 @@ describe('video detail series metadata', () => {
         const video = videos.find(video => !video.series)!
         const descriptor = await (await app.request(video.path)).json()
         expect(descriptor.title).toBe(video.title)
-        expect(descriptor.meta).toContainEqual({ name: 'description', content: video.description.trim() })
+        expect(descriptor.meta).toContainEqual({
+            name: 'description',
+            content: video.description.trim(),
+        })
     })
 })

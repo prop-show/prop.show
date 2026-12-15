@@ -10,7 +10,11 @@ const { platforms, showTitle = true } = defineProps<{
 
 const availablePlatforms = computed(() => siteConfig.platforms.flatMap((platform) => {
     const href = platforms?.[platform.key as keyof NonNullable<Video['platforms']>]
-    return href ? [{ ...platform, href }] : []
+    return href
+        ? [
+                { ...platform, href },
+            ]
+        : []
 }))
 </script>
 

@@ -75,7 +75,9 @@ export function getContent<K extends 'videos' | 'news' | 'works'>(collection: K,
 
 /** Adds the rendered body; use it on detail pages only, never on archive lists. */
 export function renderContent<T extends ContentEntry>(entry: T): T & ContentDocument {
-    const html = Object.hasOwn(bodies, entry.path) ? bodies[entry.path] : undefined
+    const html = Object.hasOwn(bodies, entry.path)
+        ? bodies[entry.path]
+        : undefined
     if (html === undefined)
         throw new Error(`${entry.path}: no rendered body; only entries built by document() have one`)
     return { ...entry, html }

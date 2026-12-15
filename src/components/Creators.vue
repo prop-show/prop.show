@@ -14,7 +14,9 @@ const { variant = 'default' } = defineProps<{
 const { creators } = useShared<{ creators: Creator[] }>()
 function profileLabel(href: string) {
     const hostname = new URL(href).hostname
-    return hostname === 'github.com' ? 'GitHub' : hostname
+    return hostname === 'github.com'
+        ? 'GitHub'
+        : hostname
 }
 
 const pending = false

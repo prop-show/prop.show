@@ -49,7 +49,9 @@ const items: SearchItem[] = [
             title: work.title,
             description: work.description,
             badge: work.type,
-            meta: creator ? `${creator.name} · ${work.type}` : work.type,
+            meta: creator
+                ? `${creator.name} · ${work.type}`
+                : work.type,
             tags: work.tags,
             keywords: `${work.author} ${work.slug}`,
         }

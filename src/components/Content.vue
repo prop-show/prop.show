@@ -74,7 +74,9 @@ function enhanceContent() {
         foundHeadings.push({
             id: heading.id,
             text,
-            level: heading.tagName === 'H3' ? 3 : 2,
+            level: heading.tagName === 'H3'
+                ? 3
+                : 2,
         })
     })
     headings.value = foundHeadings
@@ -140,7 +142,10 @@ function jumpToHeading(id: string) {
     if (!target)
         return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+    target.scrollIntoView({
+        behavior: reduced ? 'auto' : 'smooth',
+        block: 'start',
+    })
     history.replaceState(null, '', `#${id}`)
 }
 

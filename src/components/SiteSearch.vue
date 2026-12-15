@@ -82,7 +82,12 @@ const quickItems = computed(() => {
     const latestWeekly = indexItems.value.find(item => item.kind === 'news' && item.badge === '周报')
         ?? indexItems.value.find(item => item.kind === 'news')
     const latestWork = indexItems.value.find(item => item.kind === 'work')
-    return [latestVideo, series, latestWeekly, latestWork].filter((item): item is SearchItem => Boolean(item))
+    return [
+        latestVideo,
+        series,
+        latestWeekly,
+        latestWork,
+    ].filter((item): item is SearchItem => Boolean(item))
 })
 
 const displayedItems = computed(() => {

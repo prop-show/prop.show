@@ -26,8 +26,11 @@ const props = withDefaults(defineProps<{
 })
 
 const groups = computed(() => {
-    if (!props.phases?.length)
-        return [{ title: '', videos: props.videos }]
+    if (!props.phases?.length) {
+        return [
+            { title: '', videos: props.videos },
+        ]
+    }
 
     return props.phases
         .map(phase => ({

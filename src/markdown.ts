@@ -13,25 +13,48 @@ import githubLight from 'shiki/dist/themes/github-light.mjs'
 // Existing articles embed HTML badges and screenshots; filter active content and unsafe URLs.
 const parse = createMarkdownParser({
     registerDefaultPlugins: false,
-    plugins: [components(), html(), linkify(), shiki({
-        themes: { light: githubLight, dark: githubDark },
-        preStyles: true,
-        // Defaults cover js/ts/tsx/vue/bash/json/yaml; ini is used by the npm article.
-        languages: [ini],
-    }), security({
-        blockedTags: ['script', 'style', 'iframe', 'object', 'embed', 'link', 'meta', 'base', 'form', 'svg', 'math'],
-        allowedProtocols: ['http', 'https', 'mailto', 'tel'],
-        allowDataImages: false,
-    })],
+    plugins: [
+        components(),
+        html(),
+        linkify(),
+        shiki({
+            themes: { light: githubLight, dark: githubDark },
+            preStyles: true,
+            // Defaults cover js/ts/tsx/vue/bash/json/yaml; ini is used by the npm article.
+            languages: [ini],
+        }),
+        security({
+            blockedTags: [
+                'script',
+                'style',
+                'iframe',
+                'object',
+                'embed',
+                'link',
+                'meta',
+                'base',
+                'form',
+                'svg',
+                'math',
+            ],
+            allowedProtocols: ['http', 'https', 'mailto', 'tel'],
+            allowDataImages: false,
+        }),
+    ],
     autoUnwrap: false,
     autoClose: false,
 })
 
 const renderers: Record<string, NodeHandler> = Object.fromEntries(
-    ['note', 'alert', 'poetry'].map(name => [name, async ([, , ...children], state) => {
-        const tag = name === 'poetry' ? 'blockquote' : 'aside'
-        return `<${tag} class="content-${name}">${await state.render(children)}</${tag}>`
-    }]),
+    ['note', 'alert', 'poetry'].map(name => [
+        name,
+        async ([, , ...children], state) => {
+            const tag = name === 'poetry'
+                ? 'blockquote'
+                : 'aside'
+            return `<${tag} class="content-${name}">${await state.render(children)}</${tag}>`
+        },
+    ]),
 )
 
 function plainText(node: Node): string {
@@ -61,6 +84,8 @@ export async function renderMarkdown(markdown: string) {
     const paragraph = firstParagraph(document.nodes)
     return {
         html: await renderHtmlFromDocument(document, { components: renderers }),
-        excerpt: paragraph ? plainText(paragraph).replace(/\s+/g, ' ').trim().slice(0, 200) : '',
+        excerpt: paragraph
+            ? plainText(paragraph).replace(/\s+/g, ' ').trim().slice(0, 200)
+            : '',
     }
 }

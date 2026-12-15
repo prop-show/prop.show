@@ -16,12 +16,23 @@ const pages = [
     { path: '/about', title: '关于 prop.show', label: '认识创作团队' },
     { path: '/design-assets', title: '设计资产', label: '标志、品牌色与使用规则' },
     ...Object.values(seriesConfig).map(({ path, title }) => ({ path, title, label: '项目实战系列' })),
-    ...videos.map(video => ({ path: video.path, title: videoLabel(video), label: `视频 · ${video.category}` })),
+    ...videos.map(video => ({
+        path: video.path,
+        title: videoLabel(video),
+        label: `视频 · ${video.category}`,
+    })),
     ...news.map(({ path, title }) => ({ path, title, label: '前端速报' })),
-    ...works.map(({ path, title, author }) => ({ path, title, label: '团队作品', authorName: getCreator(author)?.name })),
+    ...works.map(({ path, title, author }) => ({
+        path,
+        title,
+        label: '团队作品',
+        authorName: getCreator(author)?.name,
+    })),
 ]
 const cards = new Map(pages.map(page => [
-    `${ogImage.directory}${page.path === '/' ? '/index' : page.path}.${ogImage.format}`,
+    `${ogImage.directory}${page.path === '/'
+        ? '/index'
+        : page.path}.${ogImage.format}`,
     page,
 ]))
 
@@ -30,8 +41,16 @@ export const GET = defineHandler((c) => {
     if (!card)
         return c.notFound()
 
-    const titleSize = card.title.length > 60 ? 46 : card.title.length > 42 ? 54 : card.title.length > 26 ? 62 : 76
-    const byline = 'authorName' in card ? `作者 · ${card.authorName || '未知作者'}` : '开发者共创 · 记录真实经验'
+    const titleSize = card.title.length > 60
+        ? 46
+        : card.title.length > 42
+            ? 54
+            : card.title.length > 26
+                ? 62
+                : 76
+    const byline = 'authorName' in card
+        ? `作者 · ${card.authorName || '未知作者'}`
+        : '开发者共创 · 记录真实经验'
 
     return new OgImageResponse(html`
         <article style="box-sizing: border-box; width: 100%; height: 100%; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; color: #171717; font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight: 700">

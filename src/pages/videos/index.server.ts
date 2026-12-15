@@ -34,7 +34,9 @@ function tagCounts(activeCategory: string) {
         for (const tag of video.tags)
             counts.set(tag, (counts.get(tag) ?? 0) + 1)
     }
-    return [...counts.entries()]
+    return [
+        ...counts.entries(),
+    ]
         .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
         .map(([name, count]) => ({ name, count }))
 }
@@ -46,7 +48,9 @@ export const loader = defineHandler((c): Props => {
     const filteredVideos = videos.filter(video => (!activeCategory || video.category === activeCategory)
         && (!activeTag || video.tags.includes(activeTag)))
     const rawPage = c.req.query('page') || '1'
-    const requested = /^\d+$/.test(rawPage) && Number.isSafeInteger(Number(rawPage)) ? Number(rawPage) : 1
+    const requested = /^\d+$/.test(rawPage) && Number.isSafeInteger(Number(rawPage))
+        ? Number(rawPage)
+        : 1
     const currentPage = Math.min(Math.max(1, requested), Math.max(1, Math.ceil(filteredVideos.length / pageSize)))
 
     const categoryCounts: Record<string, number> = {}
@@ -64,7 +68,14 @@ export const loader = defineHandler((c): Props => {
         activeCategory,
         activeTag,
         resultCount: filteredVideos.length,
-        filterQuery: { ...(activeCategory ? { category: activeCategory } : {}), ...(activeTag ? { tag: activeTag } : {}) },
+        filterQuery: {
+            ...(activeCategory
+                ? { category: activeCategory }
+                : {}),
+            ...(activeTag
+                ? { tag: activeTag }
+                : {}),
+        },
         currentPage,
         pageSize,
         paginated: filteredVideos.slice((currentPage - 1) * pageSize, currentPage * pageSize),
@@ -77,9 +88,13 @@ export const head = defineHead<Props>((_c, props) => {
     if (props.currentPage > 1)
         query.set('page', String(props.currentPage))
     return seoHead({
-        title: props.currentPage > 1 ? `视频 · 第 ${props.currentPage} 页` : '视频',
+        title: props.currentPage > 1
+            ? `视频 · 第 ${props.currentPage} 页`
+            : '视频',
         description: '观看 prop.show 前端开发视频，包含项目实战、技术解析、工具使用等高质量内容。',
         noindex: !!(props.activeCategory || props.activeTag) && props.resultCount === 0,
-        canonical: `${site.url}/videos${query.size ? `?${query}` : ''}`,
+        canonical: `${site.url}/videos${query.size
+            ? `?${query}`
+            : ''}`,
     })
 })

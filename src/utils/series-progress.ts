@@ -20,9 +20,15 @@ export function readSeriesProgress(): SeriesProgress {
             : []
         return {
             visited,
-            lastPath: typeof parsed.lastPath === 'string' ? parsed.lastPath : undefined,
-            lastEpisode: typeof parsed.lastEpisode === 'number' ? parsed.lastEpisode : undefined,
-            lastTitle: typeof parsed.lastTitle === 'string' ? parsed.lastTitle : undefined,
+            lastPath: typeof parsed.lastPath === 'string'
+                ? parsed.lastPath
+                : undefined,
+            lastEpisode: typeof parsed.lastEpisode === 'number'
+                ? parsed.lastEpisode
+                : undefined,
+            lastTitle: typeof parsed.lastTitle === 'string'
+                ? parsed.lastTitle
+                : undefined,
         }
     }
     catch {
@@ -32,7 +38,9 @@ export function readSeriesProgress(): SeriesProgress {
 
 export function recordSeriesVisit(path: string, episode: number, title: string): SeriesProgress {
     const current = readSeriesProgress()
-    const visited = current.visited.includes(path) ? current.visited : [...current.visited, path]
+    const visited = current.visited.includes(path)
+        ? current.visited
+        : [...current.visited, path]
     const next: SeriesProgress = {
         visited,
         lastPath: path,

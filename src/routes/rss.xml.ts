@@ -5,7 +5,11 @@ import { videoLabel } from '@/utils/video'
 
 const items = [
     ...news.map(item => ({ ...item, category: '前端速报', sortOrder: 0 })),
-    ...videos.map(item => ({ ...item, title: videoLabel(item), sortOrder: item.order })),
+    ...videos.map(item => ({
+        ...item,
+        title: videoLabel(item),
+        sortOrder: item.order,
+    })),
 ].sort((a, b) => {
     const difference = (contentDate(b.date)?.getTime() ?? 0) - (contentDate(a.date)?.getTime() ?? 0)
     return difference || b.sortOrder - a.sortOrder

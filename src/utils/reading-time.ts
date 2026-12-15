@@ -22,5 +22,7 @@ export function estimateReadingMinutes(html?: string): number {
     const wordCount = latinText.match(WORD_RE)?.length ?? 0
     const total = cjkCount / 300 + wordCount / 200
 
-    return total > 0 ? Math.max(1, Math.round(total)) : 0
+    return total > 0
+        ? Math.max(1, Math.round(total))
+        : 0
 }

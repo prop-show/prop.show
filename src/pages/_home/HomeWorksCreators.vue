@@ -17,7 +17,9 @@ const creatorsByKey = computed(() => new Map(
 
 function profileLabel(href: string) {
     const hostname = new URL(href).hostname
-    return hostname === 'github.com' ? 'GitHub' : hostname
+    return hostname === 'github.com'
+        ? 'GitHub'
+        : hostname
 }
 </script>
 

@@ -11,7 +11,11 @@ const entries: { path: string, date?: string }[] = [
     ...news,
     ...works,
 ]
-for (const [collection, count] of [['videos', videos.length], ['news', news.length], ['works', works.length]] as const) {
+for (const [collection, count] of [
+    ['videos', videos.length],
+    ['news', news.length],
+    ['works', works.length],
+] as const) {
     entries.push({ path: `/${collection}` })
     for (let page = 2; page <= Math.ceil(count / pageSize); page++)
         entries.push({ path: `/${collection}?page=${page}` })
@@ -22,7 +26,9 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 ${entries.map((entry) => {
     const location = new URL(entry.path, siteUrl).href
     const modified = contentDate(entry.date)?.toISOString()
-    return `  <url><loc>${escapeXml(location)}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ''}</url>`
+    return `  <url><loc>${escapeXml(location)}</loc>${modified
+        ? `<lastmod>${modified}</lastmod>`
+        : ''}</url>`
 }).join('\n')}
 </urlset>`
 

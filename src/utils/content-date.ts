@@ -7,9 +7,13 @@ export function contentDate(value?: string): Date | undefined {
     const normalized = value.trim().replace(' ', 'T')
     const timestamp = /^\d{4}-\d{2}-\d{2}$/.test(normalized)
         ? `${normalized}T00:00:00${site.utcOffset}`
-        : /(?:Z|[+-]\d{2}:?\d{2})$/i.test(normalized) ? normalized : `${normalized}${site.utcOffset}`
+        : /(?:Z|[+-]\d{2}:?\d{2})$/i.test(normalized)
+            ? normalized
+            : `${normalized}${site.utcOffset}`
     const date = new Date(timestamp)
-    return Number.isNaN(date.getTime()) ? undefined : date
+    return Number.isNaN(date.getTime())
+        ? undefined
+        : date
 }
 
 /** 全站唯一的日期写法（归档、首页、详情皆用）：2026/07/11。 */

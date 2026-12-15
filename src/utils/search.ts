@@ -85,7 +85,11 @@ export function searchItems(
         return [...scoped]
 
     return scoped
-        .map((item, index) => ({ item, index, score: scoreItem(item, tokens) }))
+        .map((item, index) => ({
+            item,
+            index,
+            score: scoreItem(item, tokens),
+        }))
         .filter(entry => entry.score > 0)
         .sort((a, b) => b.score - a.score || a.index - b.index)
         .map(entry => entry.item)

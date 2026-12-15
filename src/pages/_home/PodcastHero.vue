@@ -21,11 +21,17 @@ const quickPlatforms = computed(() => {
         return []
     return siteConfig.platforms.flatMap((platform) => {
         const href = props.video?.platforms?.[platform.key as keyof NonNullable<Video['platforms']>]
-        return href ? [{ ...platform, href }] : []
+        return href
+            ? [
+                    { ...platform, href },
+                ]
+            : []
     })
 })
 
-const episodeNumber = computed(() => props.video ? String(props.video.order).padStart(2, '0') : '--')
+const episodeNumber = computed(() => props.video
+    ? String(props.video.order).padStart(2, '0')
+    : '--')
 </script>
 
 <template>

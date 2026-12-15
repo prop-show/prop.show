@@ -14,5 +14,7 @@ export function resolveLink(to: string | { path: string, query?: Record<string, 
         if (value !== undefined && value !== null)
             query.set(key, String(value))
     }
-    return resolveLink(`${to.path}${query.size ? `?${query}` : ''}`)
+    return resolveLink(`${to.path}${query.size
+        ? `?${query}`
+        : ''}`)
 }

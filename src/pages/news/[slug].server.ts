@@ -34,8 +34,18 @@ export const loader = defineHandler((c): Props => {
         signalNumber: String(news.length - index).padStart(2, '0'),
         publishedAt: value
             ? {
-                    date: new Intl.DateTimeFormat(site.locale, { timeZone: site.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(value),
-                    time: new Intl.DateTimeFormat(site.locale, { timeZone: site.timeZone, hour: '2-digit', minute: '2-digit', hour12: false }).format(value),
+                    date: new Intl.DateTimeFormat(site.locale, {
+                        timeZone: site.timeZone,
+                        year: 'numeric',
+                        month: '2-digit',
+                        day: '2-digit',
+                    }).format(value),
+                    time: new Intl.DateTimeFormat(site.locale, {
+                        timeZone: site.timeZone,
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: false,
+                    }).format(value),
                 }
             : { date: '--', time: '--' },
     }

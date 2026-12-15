@@ -17,7 +17,9 @@ const hasResume = computed(() => Boolean(props.progress?.lastPath && props.progr
 function phaseRange(from: number, to: number) {
     const start = String(from).padStart(2, '0')
     const end = String(to).padStart(2, '0')
-    return start === end ? `EP.${start}` : `EP.${start}–${end}`
+    return start === end
+        ? `EP.${start}`
+        : `EP.${start}–${end}`
 }
 </script>
 

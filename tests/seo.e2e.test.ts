@@ -17,12 +17,20 @@ describe('seo', () => {
     it('links every video once across the paginated archive', async () => {
         const seen = new Set<string>()
         for (let page = 1; page <= pageCount; page++) {
-            const path = `/videos${page > 1 ? `?page=${page}` : ''}`
+            const path = `/videos${page > 1
+                ? `?page=${page}`
+                : ''}`
             const html = await read(path)
             expect(html).toContain(`rel="canonical" href="https://prop.show${path}"`)
             const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? ''
-            const links = [...new Set([...main.matchAll(/<a\s[^>]*href="(\/videos\/[^"?#]+)"/g)].map(match => match[1]!))]
-            expect(links).toHaveLength(page === pageCount ? videos.length - pageSize * (pageCount - 1) : pageSize)
+            const links = [
+                ...new Set([
+                    ...main.matchAll(/<a\s[^>]*href="(\/videos\/[^"?#]+)"/g),
+                ].map(match => match[1]!)),
+            ]
+            expect(links).toHaveLength(page === pageCount
+                ? videos.length - pageSize * (pageCount - 1)
+                : pageSize)
             for (const link of links) {
                 expect(seen.has(link), `Repeated video: ${link}`).toBe(false)
                 seen.add(link)
@@ -45,7 +53,14 @@ describe('seo', () => {
 
     it('renders metadata and headings', async () => {
         expect(await read('/videos/npm-supply-chain-simple-defense')).toMatch(/<meta name="description" content="[^"]+"/)
-        for (const path of ['/', '/about', '/design-assets', '/series/yisi', '/news', '/works']) {
+        for (const path of [
+            '/',
+            '/about',
+            '/design-assets',
+            '/series/yisi',
+            '/news',
+            '/works',
+        ]) {
             const html = await read(path)
             expect(html).toMatch(/<h1\b/)
             expect(html.match(/<main\b/g)).toHaveLength(1)
@@ -58,8 +73,16 @@ describe('seo', () => {
     })
 
     it('renders the Vue error page with a real 404 for unknown routes and entries', async () => {
-        for (const path of ['/404', '/seo-check-missing', '/videos/seo-check-missing', '/news/seo-check-missing', '/works/seo-check-missing']) {
-            const response = await fetch(`${base}${path}`, { headers: { accept: 'text/html' } })
+        for (const path of [
+            '/404',
+            '/seo-check-missing',
+            '/videos/seo-check-missing',
+            '/news/seo-check-missing',
+            '/works/seo-check-missing',
+        ]) {
+            const response = await fetch(`${base}${path}`, {
+                headers: { accept: 'text/html' },
+            })
             expect(response.status, path).toBe(404)
             expect(response.headers.get('x-robots-tag')).toBe('noindex, follow')
             const html = await response.text()
@@ -73,7 +96,9 @@ describe('seo', () => {
 
     it('keeps API and asset 404s out of the Vue error page', async () => {
         for (const path of ['/api/seo-check-missing', '/seo-check-missing.js', '/og/videos/seo-check-missing.png']) {
-            const response = await fetch(`${base}${path}`, { headers: { accept: 'text/html' } })
+            const response = await fetch(`${base}${path}`, {
+                headers: { accept: 'text/html' },
+            })
             expect(response.status).toBe(404)
             expect(await response.text()).not.toContain('__VOID_PAGE_DATA__')
         }
@@ -97,7 +122,9 @@ describe('seo', () => {
         expect(response.status).toBe(200)
         expect(response.headers.get('content-type')).toContain('image/png')
         const bytes = new Uint8Array(await response.arrayBuffer())
-        expect([...bytes.slice(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10])
+        expect([
+            ...bytes.slice(0, 8),
+        ]).toEqual([137, 80, 78, 71, 13, 10, 26, 10])
         const view = new DataView(bytes.buffer)
         expect(view.getUint32(16)).toBe(ogImage.width)
         expect(view.getUint32(20)).toBe(ogImage.height)

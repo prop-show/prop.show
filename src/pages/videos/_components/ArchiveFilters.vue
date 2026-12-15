@@ -36,15 +36,21 @@ onMounted(() => {
 
 function filterLink(type: 'category' | 'tag', value?: string) {
     const query: Record<string, string> = {}
-    const category = type === 'category' ? value : props.activeCategory
-    const tag = type === 'tag' ? value : props.activeTag
+    const category = type === 'category'
+        ? value
+        : props.activeCategory
+    const tag = type === 'tag'
+        ? value
+        : props.activeTag
 
     if (category)
         query.category = category
     if (tag)
         query.tag = tag
 
-    return Object.keys(query).length ? { path: '/videos', query } : '/videos'
+    return Object.keys(query).length
+        ? { path: '/videos', query }
+        : '/videos'
 }
 
 function applyFilter(type: 'category' | 'tag', value?: string) {
