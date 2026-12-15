@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import IconDownload from '~icons/tabler/download'
+import SectionHeading from '@/components/SectionHeading.vue'
 import { siteConfig } from '@/site-config'
 
 const { designAssets } = siteConfig

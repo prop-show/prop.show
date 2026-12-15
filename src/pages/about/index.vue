@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Props } from '@/pages/about/index.server'
+import Creators from '@/components/Creators.vue'
 import AboutHero from '@/pages/about/_components/Hero.vue'
 import Modules from '@/pages/about/_components/Modules.vue'
 import OurMission from '@/pages/about/_components/OurMission.vue'

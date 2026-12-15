@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import type { Video } from '@/content'
+import { computed } from 'vue'
 import IconCheck from '~icons/tabler/check'
+import SiteLink from '@/components/SiteLink.vue'
 import { siteConfig } from '@/site-config'
 
 import { videoEpisode } from '@/utils/video'

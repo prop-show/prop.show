@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import type { Video } from '@/content'
+import { computed } from 'vue'
 import IconArrowUpRight from '~icons/tabler/arrow-up-right'
+import { Button } from '@/components/ui/button'
 import { siteConfig } from '@/site-config'
 
 const { platforms, showTitle = true } = defineProps<{
@@ -24,7 +26,7 @@ const availablePlatforms = computed(() => siteConfig.platforms.flatMap((platform
             观看完整视频
         </h3>
         <div class="flex flex-wrap gap-3">
-            <UiButton
+            <Button
                 v-for="platform in availablePlatforms"
                 :key="platform.key"
                 :to="platform.href"
@@ -36,7 +38,7 @@ const availablePlatforms = computed(() => siteConfig.platforms.flatMap((platform
                 <component :is="platform.icon" aria-hidden="true" />
                 在 {{ platform.name }} 观看
                 <IconArrowUpRight aria-hidden="true" />
-            </UiButton>
+            </Button>
         </div>
     </div>
 </template>

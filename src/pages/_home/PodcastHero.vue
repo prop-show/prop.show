@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { Video } from '@/content'
+import { computed } from 'vue'
 import IconArrowRight from '~icons/tabler/arrow-right'
 import IconArrowUpRight from '~icons/tabler/arrow-up-right'
 import IconPlayerPlayFilled from '~icons/tabler/player-play-filled'
+import SiteLink from '@/components/SiteLink.vue'
 import { seriesConfig } from '@/series-config'
 import { siteConfig } from '@/site-config'
 

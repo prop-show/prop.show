@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import type { Creator, Work } from '@/content'
+import { computed } from 'vue'
 import IconX from '~icons/tabler/x'
+import CreatorAvatar from '@/components/CreatorAvatar.vue'
+import SiteLink from '@/components/SiteLink.vue'
 
 const props = defineProps<{
     creators: readonly Creator[]

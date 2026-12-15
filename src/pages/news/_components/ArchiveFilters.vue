@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import IconX from '~icons/tabler/x'
+import SiteLink from '@/components/SiteLink.vue'
 
 const props = defineProps<{
     totalAll: number

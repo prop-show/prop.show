@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 import IconArrowRight from '~icons/tabler/arrow-right'
+import SectionHeading from '@/components/SectionHeading.vue'
+import SiteLink from '@/components/SiteLink.vue'
 
 const modules = [
     {

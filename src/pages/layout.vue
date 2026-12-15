@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { useNavigation, useRouter } from '@void/vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import BackToTop from '@/components/BackToTop.vue'
+import PageLoadingSkeleton from '@/components/PageLoadingSkeleton.vue'
+import TheFooter from '@/components/TheFooter.vue'
+import TheHeader from '@/components/TheHeader.vue'
 import '@/assets/css/main.css'
 
 const navigation = useNavigation()

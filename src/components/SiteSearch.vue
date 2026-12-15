@@ -10,6 +10,7 @@ import {
     DialogRoot,
     DialogTitle,
 } from 'reka-ui'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import IconArrowRight from '~icons/tabler/arrow-right'
 import IconBook2 from '~icons/tabler/book-2'
 import IconCode from '~icons/tabler/code'
@@ -17,6 +18,8 @@ import IconNews from '~icons/tabler/news'
 import IconPlayerPlay from '~icons/tabler/player-play'
 import IconSearch from '~icons/tabler/search'
 import IconX from '~icons/tabler/x'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import { searchFilters, searchItems, searchKindLabel } from '@/utils/search'
 
 const router = useRouter()
@@ -300,11 +303,11 @@ onBeforeUnmount(() => {
                 <div ref="listRef" class="min-h-0 flex-1 overflow-y-auto" role="listbox" aria-label="搜索结果">
                     <div v-if="loading" class="divide-y divide-default">
                         <div v-for="n in 4" :key="n" class="flex items-start gap-3.5 px-4 py-3.5">
-                            <UiSkeleton class="mt-0.5 size-8 shrink-0 rounded-sm" />
+                            <Skeleton class="mt-0.5 size-8 shrink-0 rounded-sm" />
                             <div class="min-w-0 flex-1 space-y-2">
-                                <UiSkeleton class="h-3.5 w-28" />
-                                <UiSkeleton class="h-4 w-2/3" />
-                                <UiSkeleton class="h-3.5 w-4/5" />
+                                <Skeleton class="h-3.5 w-28" />
+                                <Skeleton class="h-4 w-2/3" />
+                                <Skeleton class="h-3.5 w-4/5" />
                             </div>
                         </div>
                     </div>
@@ -316,9 +319,9 @@ onBeforeUnmount(() => {
                         <p class="mt-1 text-xs text-muted">
                             请检查网络后重试。
                         </p>
-                        <UiButton variant="outline" size="sm" class="mt-4" @click="ensureIndex">
+                        <Button variant="outline" size="sm" class="mt-4" @click="ensureIndex">
                             重新加载
-                        </UiButton>
+                        </Button>
                     </div>
 
                     <div v-else-if="!displayedItems.length" class="px-5 py-12 text-center">

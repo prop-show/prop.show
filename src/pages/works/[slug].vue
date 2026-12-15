@@ -8,6 +8,16 @@ import IconArrowUpRight from '~icons/tabler/arrow-up-right'
 import IconBrandGithub from '~icons/tabler/brand-github'
 import IconExternalLink from '~icons/tabler/external-link'
 import IconUserQuestion from '~icons/tabler/user-question'
+import Content from '@/components/Content.vue'
+import CopyLinkButton from '@/components/CopyLinkButton.vue'
+import CreatorAvatar from '@/components/CreatorAvatar.vue'
+import ReadingProgress from '@/components/ReadingProgress.vue'
+import SiteLink from '@/components/SiteLink.vue'
+import TagList from '@/components/TagList.vue'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { Skeleton } from '@/components/ui/skeleton'
 import { useArchiveBack } from '@/utils/archive-back'
 
 defineProps<Props>()
@@ -27,41 +37,41 @@ const backTo = useArchiveBack('/works')
         </div>
 
         <section v-if="pending" aria-label="正在加载作品" class="mb-12 space-y-5">
-            <UiSkeleton class="h-9 w-4/5 sm:h-10 lg:h-13" />
-            <UiSkeleton class="h-4 w-24" />
-            <UiSkeleton class="h-6 w-full" />
-            <UiSkeleton class="h-6 w-2/3" />
+            <Skeleton class="h-9 w-4/5 sm:h-10 lg:h-13" />
+            <Skeleton class="h-4 w-24" />
+            <Skeleton class="h-6 w-full" />
+            <Skeleton class="h-6 w-2/3" />
             <div class="ch-panel flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-                <UiSkeleton class="h-6 w-32" />
+                <Skeleton class="h-6 w-32" />
                 <div class="flex flex-wrap gap-3">
-                    <UiSkeleton class="h-11 w-full sm:w-36" />
-                    <UiSkeleton class="h-11 w-full sm:w-36" />
+                    <Skeleton class="h-11 w-full sm:w-36" />
+                    <Skeleton class="h-11 w-full sm:w-36" />
                 </div>
             </div>
             <div class="flex items-center gap-3">
-                <UiSkeleton class="size-12 shrink-0 rounded-sm" />
+                <Skeleton class="size-12 shrink-0 rounded-sm" />
                 <div class="space-y-2">
-                    <UiSkeleton class="h-4 w-24" />
-                    <UiSkeleton class="h-3.5 w-32" />
+                    <Skeleton class="h-4 w-24" />
+                    <Skeleton class="h-3.5 w-32" />
                 </div>
             </div>
-            <UiSkeleton class="h-6 w-40" />
+            <Skeleton class="h-6 w-40" />
             <div class="space-y-4 border-t border-default pt-8">
-                <UiSkeleton class="h-5 w-full" />
-                <UiSkeleton class="h-5 w-full" />
-                <UiSkeleton class="h-5 w-5/6" />
+                <Skeleton class="h-5 w-full" />
+                <Skeleton class="h-5 w-full" />
+                <Skeleton class="h-5 w-5/6" />
             </div>
         </section>
 
-        <UiAlert
+        <Alert
             v-else-if="error"
             class="my-20"
             variant="destructive"
         >
             <IconAlertTriangle aria-hidden="true" />
-            <UiAlertTitle>作品资料加载失败</UiAlertTitle>
-            <UiAlertDescription>刷新页面重试。</UiAlertDescription>
-        </UiAlert>
+            <AlertTitle>作品资料加载失败</AlertTitle>
+            <AlertDescription>刷新页面重试。</AlertDescription>
+        </Alert>
 
         <template v-else-if="work">
             <header>
@@ -88,7 +98,7 @@ const backTo = useArchiveBack('/works')
                         {{ work.website && work.repository ? '在线体验与源码' : work.website ? '在线体验' : '项目源码' }}
                     </h2>
                     <div class="flex flex-wrap gap-3">
-                        <UiButton
+                        <Button
                             v-if="work.website"
                             :to="work.website"
                             target="_blank"
@@ -98,8 +108,8 @@ const backTo = useArchiveBack('/works')
                         >
                             <IconExternalLink aria-hidden="true" />
                             打开作品网站
-                        </UiButton>
-                        <UiButton
+                        </Button>
+                        <Button
                             v-if="work.repository"
                             :to="work.repository"
                             target="_blank"
@@ -110,7 +120,7 @@ const backTo = useArchiveBack('/works')
                         >
                             <IconBrandGithub aria-hidden="true" />
                             打开代码仓库
-                        </UiButton>
+                        </Button>
                     </div>
                 </div>
                 <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
@@ -196,26 +206,26 @@ const backTo = useArchiveBack('/works')
                     <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
                     返回作品列表
                 </SiteLink>
-                <UiButton to="/works" variant="outline">
+                <Button to="/works" variant="outline">
                     全部作品
                     <IconArrowRight aria-hidden="true" />
-                </UiButton>
+                </Button>
             </footer>
         </template>
 
-        <UiEmpty v-else class="my-20">
-            <UiEmptyHeader>
-                <UiEmptyMedia variant="icon">
+        <Empty v-else class="my-20">
+            <EmptyHeader>
+                <EmptyMedia variant="icon">
                     <IconArchiveOff aria-hidden="true" />
-                </UiEmptyMedia>
-                <UiEmptyTitle>作品不存在</UiEmptyTitle>
-                <UiEmptyDescription>这份作品资料可能已被移动或删除。</UiEmptyDescription>
-            </UiEmptyHeader>
-            <UiEmptyContent>
-                <UiButton to="/works">
+                </EmptyMedia>
+                <EmptyTitle>作品不存在</EmptyTitle>
+                <EmptyDescription>这份作品资料可能已被移动或删除。</EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+                <Button to="/works">
                     返回作品
-                </UiButton>
-            </UiEmptyContent>
-        </UiEmpty>
+                </Button>
+            </EmptyContent>
+        </Empty>
     </main>
 </template>

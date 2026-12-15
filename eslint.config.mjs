@@ -13,8 +13,6 @@ export default antfu({
         'pnpm-workspace.yaml',
         '.void/**',
         'dist/**',
-        'src/auto-imports.d.ts',
-        'src/components.d.ts',
         'content/**',
         'pnpm-lock.yaml',
         'void.lock.json',

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import IconChevronLeft from '~icons/tabler/chevron-left'
 import IconChevronRight from '~icons/tabler/chevron-right'
 import IconChevronsLeft from '~icons/tabler/chevrons-left'

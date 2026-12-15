@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import ArchivePageSkeleton from '@/components/ArchivePageSkeleton.vue'
+import DetailPageSkeleton from '@/components/DetailPageSkeleton.vue'
+import StaticPageSkeleton from '@/components/StaticPageSkeleton.vue'
 import HomePageSkeleton from '@/pages/_home/HomePageSkeleton.vue'
 
 const { path } = defineProps<{ path: string }>()

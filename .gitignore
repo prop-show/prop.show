@@ -27,6 +27,4 @@ logs
 .void/
 .void-wrangler.jsonc
 .wrangler/
-src/auto-imports.d.ts
-src/components.d.ts
 .taste-skill

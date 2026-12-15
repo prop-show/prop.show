@@ -2,6 +2,9 @@
 import type { Creator, Work } from '@/content'
 import IconArrowRight from '~icons/tabler/arrow-right'
 import IconUserQuestion from '~icons/tabler/user-question'
+import CreatorAvatar from '@/components/CreatorAvatar.vue'
+import SiteLink from '@/components/SiteLink.vue'
+import TagList from '@/components/TagList.vue'
 
 defineProps<{
     work: Work

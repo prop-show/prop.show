@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import type { News } from '@/content'
 import IconArrowRight from '~icons/tabler/arrow-right'
+import SectionHeading from '@/components/SectionHeading.vue'
+import SiteLink from '@/components/SiteLink.vue'
 import { contentDate, contentDateText } from '@/utils/content-date'
 
 defineProps<{

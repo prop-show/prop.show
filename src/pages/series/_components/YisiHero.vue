@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { SeriesProgress } from '@/utils/series-progress'
+import { computed } from 'vue'
 import IconArrowRight from '~icons/tabler/arrow-right'
 import IconPlayerPlayFilled from '~icons/tabler/player-play-filled'
+import SiteLink from '@/components/SiteLink.vue'
 import { seriesConfig } from '@/series-config'
 
 const props = defineProps<{

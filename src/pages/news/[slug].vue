@@ -4,6 +4,13 @@ import IconArrowLeft from '~icons/tabler/arrow-left'
 import IconArrowRight from '~icons/tabler/arrow-right'
 import IconExternalLink from '~icons/tabler/external-link'
 import IconSatelliteOff from '~icons/tabler/satellite-off'
+import Content from '@/components/Content.vue'
+import CopyLinkButton from '@/components/CopyLinkButton.vue'
+import ReadingProgress from '@/components/ReadingProgress.vue'
+import SiteLink from '@/components/SiteLink.vue'
+import { Button } from '@/components/ui/button'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { Skeleton } from '@/components/ui/skeleton'
 import { useArchiveBack } from '@/utils/archive-back'
 import { contentDateText } from '@/utils/content-date'
 
@@ -24,16 +31,16 @@ const backTo = useArchiveBack('/news')
         </div>
 
         <section v-if="pending" aria-label="正在加载速报" class="mb-12">
-            <UiSkeleton class="h-9 w-4/5 sm:h-10 lg:h-13" />
+            <Skeleton class="h-9 w-4/5 sm:h-10 lg:h-13" />
             <div class="mt-4 flex flex-wrap gap-3">
-                <UiSkeleton class="h-4 w-36" />
-                <UiSkeleton class="h-4 w-24" />
+                <Skeleton class="h-4 w-36" />
+                <Skeleton class="h-4 w-24" />
             </div>
             <div class="mt-8 space-y-4 border-t border-default pt-8">
-                <UiSkeleton class="h-5 w-full" />
-                <UiSkeleton class="h-5 w-full" />
-                <UiSkeleton class="h-5 w-5/6" />
-                <UiSkeleton class="h-5 w-full" />
+                <Skeleton class="h-5 w-full" />
+                <Skeleton class="h-5 w-full" />
+                <Skeleton class="h-5 w-5/6" />
+                <Skeleton class="h-5 w-full" />
             </div>
         </section>
 
@@ -134,26 +141,26 @@ const backTo = useArchiveBack('/news')
                     <IconArrowLeft aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-1" />
                     返回速报列表
                 </SiteLink>
-                <UiButton to="/news" variant="outline">
+                <Button to="/news" variant="outline">
                     全部速报
                     <IconArrowRight aria-hidden="true" />
-                </UiButton>
+                </Button>
             </footer>
         </template>
 
-        <UiEmpty v-else class="my-20">
-            <UiEmptyHeader>
-                <UiEmptyMedia variant="icon">
+        <Empty v-else class="my-20">
+            <EmptyHeader>
+                <EmptyMedia variant="icon">
                     <IconSatelliteOff aria-hidden="true" />
-                </UiEmptyMedia>
-                <UiEmptyTitle>速报不存在</UiEmptyTitle>
-                <UiEmptyDescription>这条速报可能已被移动或删除。</UiEmptyDescription>
-            </UiEmptyHeader>
-            <UiEmptyContent>
-                <UiButton to="/news">
+                </EmptyMedia>
+                <EmptyTitle>速报不存在</EmptyTitle>
+                <EmptyDescription>这条速报可能已被移动或删除。</EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+                <Button to="/news">
                     返回速报
-                </UiButton>
-            </UiEmptyContent>
-        </UiEmpty>
+                </Button>
+            </EmptyContent>
+        </Empty>
     </main>
 </template>

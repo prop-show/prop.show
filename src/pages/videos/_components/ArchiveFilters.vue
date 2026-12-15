@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { useRouter } from '@void/vue'
+import { onMounted, ref } from 'vue'
 import IconChevronDown from '~icons/tabler/chevron-down'
 import IconTag from '~icons/tabler/tag'
 import IconX from '~icons/tabler/x'
+import SiteLink from '@/components/SiteLink.vue'
 import { resolveLink } from '@/navigation'
 
 const props = defineProps<{

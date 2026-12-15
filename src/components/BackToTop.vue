@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import IconArrowUp from '~icons/tabler/arrow-up'
 
 const visible = ref(false)

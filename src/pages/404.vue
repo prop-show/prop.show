@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { Button } from '@/components/ui/button'
+</script>
+
 <template>
     <main class="my-12 sm:my-20">
         <div class="border-b border-default pb-8">
@@ -14,18 +18,18 @@
         </div>
 
         <nav class="mt-8 flex flex-wrap gap-3" aria-label="继续浏览">
-            <UiButton to="/" size="lg" class="min-h-11">
+            <Button to="/" size="lg" class="min-h-11">
                 返回首页
-            </UiButton>
-            <UiButton to="/videos" size="lg" variant="outline" class="min-h-11">
+            </Button>
+            <Button to="/videos" size="lg" variant="outline" class="min-h-11">
                 浏览视频
-            </UiButton>
-            <UiButton to="/news" size="lg" variant="outline" class="min-h-11">
+            </Button>
+            <Button to="/news" size="lg" variant="outline" class="min-h-11">
                 阅读速报
-            </UiButton>
-            <UiButton to="/works" size="lg" variant="outline" class="min-h-11">
+            </Button>
+            <Button to="/works" size="lg" variant="outline" class="min-h-11">
                 团队作品
-            </UiButton>
+            </Button>
         </nav>
     </main>
 </template>

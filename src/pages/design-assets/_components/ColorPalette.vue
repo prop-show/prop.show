@@ -2,6 +2,7 @@
 import { onBeforeUnmount, shallowRef } from 'vue'
 import IconCheck from '~icons/tabler/check'
 import IconCopy from '~icons/tabler/copy'
+import SectionHeading from '@/components/SectionHeading.vue'
 
 import { siteConfig } from '@/site-config'
 

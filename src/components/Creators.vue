@@ -6,6 +6,12 @@ import IconAlertTriangle from '~icons/tabler/alert-triangle'
 import IconArrowRight from '~icons/tabler/arrow-right'
 import IconArrowUpRight from '~icons/tabler/arrow-up-right'
 import IconUsers from '~icons/tabler/users'
+import CreatorAvatar from '@/components/CreatorAvatar.vue'
+import SectionHeading from '@/components/SectionHeading.vue'
+import SiteLink from '@/components/SiteLink.vue'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { Skeleton } from '@/components/ui/skeleton'
 
 const { variant = 'default' } = defineProps<{
     variant?: 'default' | 'directory'
@@ -26,7 +32,7 @@ const error = shallowRef<Error | null>(null)
 <template>
     <section v-if="pending" class="my-12 md:my-16">
         <div class="mb-6">
-            <UiSkeleton class="h-8 w-64 lg:h-10" />
+            <Skeleton class="h-8 w-64 lg:h-10" />
         </div>
         <div class="grid gap-5 md:grid-cols-2">
             <div
@@ -35,37 +41,37 @@ const error = shallowRef<Error | null>(null)
                 class="flex items-start gap-4"
                 :class="variant === 'directory' ? 'ch-panel p-6 sm:p-7' : 'border-t border-default pt-6'"
             >
-                <UiSkeleton class="shrink-0 rounded-sm" :class="variant === 'directory' ? 'size-18' : 'size-14'" />
+                <Skeleton class="shrink-0 rounded-sm" :class="variant === 'directory' ? 'size-18' : 'size-14'" />
                 <div class="min-w-0 flex-1 space-y-3">
-                    <UiSkeleton class="h-7 w-32" />
-                    <UiSkeleton class="h-4 w-40 max-w-full" />
+                    <Skeleton class="h-7 w-32" />
+                    <Skeleton class="h-4 w-40 max-w-full" />
                 </div>
             </div>
         </div>
     </section>
 
-    <UiAlert
+    <Alert
         v-else-if="error"
         class="my-12 md:my-16"
         variant="destructive"
     >
         <IconAlertTriangle aria-hidden="true" />
-        <UiAlertTitle>创作者资料加载失败</UiAlertTitle>
-        <UiAlertDescription>刷新页面重试。</UiAlertDescription>
-    </UiAlert>
+        <AlertTitle>创作者资料加载失败</AlertTitle>
+        <AlertDescription>刷新页面重试。</AlertDescription>
+    </Alert>
 
-    <UiEmpty
+    <Empty
         v-else-if="!creators.length"
         class="my-12 md:my-16"
     >
-        <UiEmptyHeader>
-            <UiEmptyMedia variant="icon">
+        <EmptyHeader>
+            <EmptyMedia variant="icon">
                 <IconUsers aria-hidden="true" />
-            </UiEmptyMedia>
-            <UiEmptyTitle>暂无创作者资料</UiEmptyTitle>
-            <UiEmptyDescription>成员资料整理中。</UiEmptyDescription>
-        </UiEmptyHeader>
-    </UiEmpty>
+            </EmptyMedia>
+            <EmptyTitle>暂无创作者资料</EmptyTitle>
+            <EmptyDescription>成员资料整理中。</EmptyDescription>
+        </EmptyHeader>
+    </Empty>
 
     <section v-else class="my-12 md:my-16" aria-labelledby="creators-heading">
         <SectionHeading title="创作团队" title-id="creators-heading">

@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 import type { Video } from '@/content'
+import { computed } from 'vue'
+import SectionHeading from '@/components/SectionHeading.vue'
 import VideoCard from '@/pages/videos/_components/Card.vue'
 import { videoEpisode } from '@/utils/video'
 

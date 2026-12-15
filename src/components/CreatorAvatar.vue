@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 /**
  * 创作者头像。尺寸固定并输出真实 width/height，避免图片加载造成布局位移。
  * 统一 rounded-sm —— 全站几何以直角边框为主。

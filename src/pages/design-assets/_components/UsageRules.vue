@@ -3,6 +3,7 @@ import IconArrowsMaximize from '~icons/tabler/arrows-maximize'
 import IconContrast2 from '~icons/tabler/contrast-2'
 import IconPaletteOff from '~icons/tabler/palette-off'
 import IconSpacingHorizontal from '~icons/tabler/spacing-horizontal'
+import SectionHeading from '@/components/SectionHeading.vue'
 
 const rules = [
     {

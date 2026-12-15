@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import SiteLink from '@/components/SiteLink.vue'
+
 const props = withDefaults(defineProps<{
     tags?: string[]
     /** 只显示前 N 个（归档行用）。 */

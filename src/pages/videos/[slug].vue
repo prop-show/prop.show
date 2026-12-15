@@ -1,11 +1,20 @@
 <script setup lang="ts">
 import type { Props } from '@/pages/videos/[slug].server'
+import { computed, onMounted, ref, watch } from 'vue'
 import IconArrowLeft from '~icons/tabler/arrow-left'
 import IconArrowRight from '~icons/tabler/arrow-right'
 import IconBrandGithub from '~icons/tabler/brand-github'
 import IconChevronDown from '~icons/tabler/chevron-down'
 import IconRoute from '~icons/tabler/route'
 import IconVideoOff from '~icons/tabler/video-off'
+import Content from '@/components/Content.vue'
+import CopyLinkButton from '@/components/CopyLinkButton.vue'
+import ReadingProgress from '@/components/ReadingProgress.vue'
+import SiteLink from '@/components/SiteLink.vue'
+import TagList from '@/components/TagList.vue'
+import { Button } from '@/components/ui/button'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { Skeleton } from '@/components/ui/skeleton'
 import VideoPlatformButtons from '@/pages/videos/_components/PlatformButtons.vue'
 
 import { useArchiveBack } from '@/utils/archive-back'
@@ -44,32 +53,32 @@ watch(() => props.video?.path, () => {
         </div>
 
         <section v-if="pending" aria-label="正在加载视频" class="mb-12">
-            <UiSkeleton class="h-9 w-4/5 sm:h-10 lg:h-13" />
+            <Skeleton class="h-9 w-4/5 sm:h-10 lg:h-13" />
             <div class="mt-4 flex flex-wrap gap-3">
-                <UiSkeleton class="h-4 w-16" />
-                <UiSkeleton class="h-4 w-24" />
-                <UiSkeleton class="h-4 w-20" />
+                <Skeleton class="h-4 w-16" />
+                <Skeleton class="h-4 w-24" />
+                <Skeleton class="h-4 w-20" />
             </div>
             <div class="mt-5 space-y-2">
-                <UiSkeleton class="h-6 w-full" />
-                <UiSkeleton class="h-6 w-3/4" />
+                <Skeleton class="h-6 w-full" />
+                <Skeleton class="h-6 w-3/4" />
             </div>
             <div class="ch-panel mt-6 space-y-4 p-6 sm:p-7">
-                <UiSkeleton class="h-7 w-24" />
+                <Skeleton class="h-7 w-24" />
                 <div class="flex flex-wrap gap-3">
-                    <UiSkeleton class="h-12 w-full sm:w-44" />
-                    <UiSkeleton class="h-12 w-full sm:w-44" />
+                    <Skeleton class="h-12 w-full sm:w-44" />
+                    <Skeleton class="h-12 w-full sm:w-44" />
                 </div>
-                <UiSkeleton class="h-12 w-full sm:w-40" />
+                <Skeleton class="h-12 w-full sm:w-40" />
             </div>
             <div class="mt-6 flex gap-2">
-                <UiSkeleton class="h-6 w-16" />
-                <UiSkeleton class="h-6 w-20" />
+                <Skeleton class="h-6 w-16" />
+                <Skeleton class="h-6 w-20" />
             </div>
             <div class="mt-10 space-y-4 border-t border-default pt-7">
-                <UiSkeleton class="h-7 w-24" />
-                <UiSkeleton class="h-5 w-full" />
-                <UiSkeleton class="h-5 w-5/6" />
+                <Skeleton class="h-7 w-24" />
+                <Skeleton class="h-5 w-full" />
+                <Skeleton class="h-5 w-5/6" />
             </div>
         </section>
 
@@ -124,7 +133,7 @@ watch(() => props.video?.path, () => {
                         </h2>
                         <VideoPlatformButtons :platforms="video.platforms" :show-title="false" />
                     </template>
-                    <UiButton
+                    <Button
                         v-if="video.repository"
                         :to="video.repository"
                         target="_blank"
@@ -135,7 +144,7 @@ watch(() => props.video?.path, () => {
                     >
                         <IconBrandGithub aria-hidden="true" />
                         打开本期代码仓库
-                    </UiButton>
+                    </Button>
                 </section>
 
                 <TagList :tags="video.tags" size="md" link-base="/videos" class="mt-6 items-center" />
@@ -270,19 +279,19 @@ watch(() => props.video?.path, () => {
             </nav>
         </template>
 
-        <UiEmpty v-else class="my-20">
-            <UiEmptyHeader>
-                <UiEmptyMedia variant="icon">
+        <Empty v-else class="my-20">
+            <EmptyHeader>
+                <EmptyMedia variant="icon">
                     <IconVideoOff aria-hidden="true" />
-                </UiEmptyMedia>
-                <UiEmptyTitle>视频不存在</UiEmptyTitle>
-                <UiEmptyDescription>该视频可能已移动或删除。</UiEmptyDescription>
-            </UiEmptyHeader>
-            <UiEmptyContent>
-                <UiButton to="/videos">
+                </EmptyMedia>
+                <EmptyTitle>视频不存在</EmptyTitle>
+                <EmptyDescription>该视频可能已移动或删除。</EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+                <Button to="/videos">
                     返回视频
-                </UiButton>
-            </UiEmptyContent>
-        </UiEmpty>
+                </Button>
+            </EmptyContent>
+        </Empty>
     </main>
 </template>

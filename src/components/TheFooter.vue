@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import IconArrowUpRight from '~icons/tabler/arrow-up-right'
+import SiteLink from '@/components/SiteLink.vue'
 import { siteConfig } from '@/site-config'
 
 const { socials, navigationLinks, friendLinks } = siteConfig

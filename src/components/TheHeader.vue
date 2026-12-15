@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { useRouter } from '@void/vue'
+import { ref } from 'vue'
 import IconMenu2 from '~icons/tabler/menu-2'
+import ColorModeButton from '@/components/ColorModeButton.vue'
+import SiteLink from '@/components/SiteLink.vue'
+import SiteSearch from '@/components/SiteSearch.vue'
+import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { siteConfig } from '@/site-config'
 
 const { navigationLinks } = siteConfig
@@ -64,24 +70,24 @@ function isActive(to?: string) {
                     class="size-11 justify-center"
                 />
 
-                <UiSheet
+                <Sheet
                     v-model:open="mobileMenuOpen"
                 >
-                    <UiSheetTrigger as-child>
-                        <UiButton
+                    <SheetTrigger as-child>
+                        <Button
                             variant="ghost"
                             aria-label="打开导航菜单"
                             class="size-11 justify-center md:hidden"
                         >
                             <IconMenu2 aria-hidden="true" />
-                        </UiButton>
-                    </UiSheetTrigger>
+                        </Button>
+                    </SheetTrigger>
 
-                    <UiSheetContent side="top">
-                        <UiSheetHeader class="mx-auto w-full max-w-6xl border-b border-default px-4 py-4 pr-16 sm:px-6 lg:px-8">
-                            <UiSheetTitle>站点导航</UiSheetTitle>
-                            <UiSheetDescription>首页、视频、速报、作品与关于我们</UiSheetDescription>
-                        </UiSheetHeader>
+                    <SheetContent side="top">
+                        <SheetHeader class="mx-auto w-full max-w-6xl border-b border-default px-4 py-4 pr-16 sm:px-6 lg:px-8">
+                            <SheetTitle>站点导航</SheetTitle>
+                            <SheetDescription>首页、视频、速报、作品与关于我们</SheetDescription>
+                        </SheetHeader>
 
                         <div class="mx-auto w-full max-w-6xl px-4 py-3 sm:px-6 lg:px-8">
                             <nav class="flex flex-col divide-y divide-default" aria-label="移动端导航">
@@ -98,8 +104,8 @@ function isActive(to?: string) {
                                 </SiteLink>
                             </nav>
                         </div>
-                    </UiSheetContent>
-                </UiSheet>
+                    </SheetContent>
+                </Sheet>
             </div>
         </div>
     </header>

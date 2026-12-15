@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import type { Creator, Work } from '@/content'
 import { useShared } from '@void/vue'
+import { computed } from 'vue'
 import IconArrowRight from '~icons/tabler/arrow-right'
 import IconArrowUpRight from '~icons/tabler/arrow-up-right'
+import CreatorAvatar from '@/components/CreatorAvatar.vue'
+import SectionHeading from '@/components/SectionHeading.vue'
+import SiteLink from '@/components/SiteLink.vue'
 
 defineProps<{
     works: Work[]

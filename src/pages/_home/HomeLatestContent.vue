@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { News, Video } from '@/content'
 import IconArrowRight from '~icons/tabler/arrow-right'
+import SectionHeading from '@/components/SectionHeading.vue'
+import SiteLink from '@/components/SiteLink.vue'
 import { siteConfig } from '@/site-config'
 import { contentDate, contentDateText } from '@/utils/content-date'
 
