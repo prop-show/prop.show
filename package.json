@@ -24,6 +24,7 @@
     "dependencies": {
         "@cloudflare/vite-plugin": "^2.0.3",
         "@comark/html": "^0.10.1",
+        "@comark/plugin-shiki": "^0.10.1",
         "@iconify-json/lucide": "^1.2.166",
         "@iconify-json/tabler": "^1.2.51",
         "@tabler/icons-vue": "^3.58.0",

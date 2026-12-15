@@ -191,6 +191,9 @@ importers:
       '@comark/html':
         specifier: ^0.10.1
         version: 0.10.1
+      '@comark/plugin-shiki':
+        specifier: ^0.10.1
+        version: 0.10.1
       '@iconify-json/lucide':
         specifier: ^1.2.166
         version: 1.2.166
@@ -617,6 +620,9 @@ packages:
 
   '@comark/html@0.10.1':
     resolution: {integrity: sha512-R/d+JRQP6qd9gmw3mMYCXG3rAltlRfCCFk2QMbYFPIHok3JekWwqplyr3KqGRiSmumyXTfeP4EOpvMki+rljEg==}
+
+  '@comark/plugin-shiki@0.10.1':
+    resolution: {integrity: sha512-XKwOvCTGnxHVjDYC5o+9Ha9/hBJ7RgwoyySJSk9eEekVs9E2hlvINESSBr8/aEgxNn0owWhFnvWFVR2CfGLRLw==}
 
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
@@ -4575,6 +4581,11 @@ snapshots:
   '@comark/html@0.10.1':
     dependencies:
       comark: 0.10.1
+
+  '@comark/plugin-shiki@0.10.1':
+    dependencies:
+      comark: 0.10.1
+      shiki: 4.6.1
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
